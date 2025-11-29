@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BurpSuite 检测器</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f5f5f5;
+            text-align: center;
+        }
+
+        #result {
+            padding: 20px;
+            font-size: 18px;
+            border-radius: 8px;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        #comment {
+            font-size: 12px;
+            color: #777;
+            max-width: 300px;
+            line-height: 1.4;
+        }
+
+        .success {
+            background-color: #4caf50;
+        }
+
+        .failure {
+            background-color: #f44336;
+        }
+
+        .waiting {
+            background-color: #b0b0b0;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="result" class="waiting">正在检测...</div>
+    <div id="comment">
+        结果仅供参考，并不是 100% 正确
+    </div>
+
+    <script>
+        (async () => {
+            const result = document.getElementById("result");
+
+            try {
+                await fetch("https://check_burpsuite.rfc3161.top");
+
+                result.textContent = "未检测到 BurpSuite";
+                result.className = "success";
+            } catch (error) {
+                result.textContent = "检测到 BurpSuite";
+                result.className = "failure";
+            }
+        })();
+    </script>
+</body>
+</html>
